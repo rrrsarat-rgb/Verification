@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التحقق عبر الإنستقرام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px auto;
+        }
+        
+        .screen {
+            padding: 30px;
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 60px;
+            color: #e1306c;
+            margin-bottom: 10px;
+        }
+        
+        .logo h1 {
+            color: #262626;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #8e8e8e;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #262626;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbdbdb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #a1306c;
+            outline: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #0095f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0087e6;
+        }
+        
+        .btn-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-secondary {
+            background-color: #8e8e8e;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7e7e7e;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .message-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .dev-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .dev-link a {
+            color: #8e8e8e;
+            text-decoration: none;
+        }
+        
+        .dev-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .conditions {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .conditions h3 {
+            margin-bottom: 10px;
+            color: #262626;
+        }
+        
+        .conditions ul {
+            padding-right: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .conditions li {
+            margin-bottom: 8px;
+            color: #8e8e8e;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .checkbox input {
+            margin-left: 10px;
+        }
+        
+        .user-data {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .user-data h3 {
+            margin-bottom: 10px;
+            color: #262626;
+            text-align: center;
+        }
+        
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-item:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            font-weight: bold;
+            color: #262626;
+        }
+        
+        .data-value {
+            color: #e1306c;
+        }
+        
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .user-card {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-right: 4px solid #e1306c;
+        }
+        
+        .user-card h4 {
+            color: #e1306c;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        .empty-data {
+            text-align: center;
+            padding: 20px;
+            color: #8e8e8e;
+            font-style: italic;
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+            
+            .logo i {
+                font-size: 50px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة الترحيب -->
+        <div class="screen active" id="welcome-screen">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <h1>مرحباً بك!</h1>
+                <p>نظام التحقق عبر الإنستقرام</p>
+            </div>
+            
+            <div class="conditions">
+                <h3>شروط الاستخدام:</h3>
+                <ul>
+                    <li>يجب أن يكون حساب الإنستقرام خاصاً بك وليس حساباً مزيفاً</li>
+                    <li>يجب أن يكون الحساب نشطاً وبه محتوى حقيقي</li>
+                    <li>سيتم مراجعة طلبك خلال 24 ساعة كحد أقصى</li>
+                </ul>
+                <div class="checkbox">
+                    <input type="checkbox" id="agree-terms">
+                    <label for="agree-terms">أوافق على الشروط والأحكام</label>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="nextScreen('verification-info-screen')">التالي</button>
+            
+            <div class="dev-link">
+                <a href="#" onclick="showDeveloperLogin(); return false;">الدخول كـ مطور</a>
+            </div>
+        </div>
+        
+        <!-- شاشة معلومات التحقق -->
+        <div class="screen" id="verification-info-screen">
+            <div class="logo">
+                <i class="fas fa-check-circle" style="color: #4CAF50;"></i>
+                <h1>تحقق من حسابك</h1>
+                <p>سوف تتلقى إشارة التحقق على حساب الإنستقرام الخاص بك</p>
+            </div>
+            
+            <button class="btn btn-success" onclick="nextScreen('verification-screen')">تحقق الآن</button>
+            <button class="btn btn-secondary" onclick="prevScreen()" style="margin-top: 10px;">رجوع</button>
+        </div>
+        
+        <!-- شاشة إدخال معلومات الإنستقرام -->
+        <div class="screen" id="verification-screen">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <h1>تسجيل الدخول</h1>
+                <p>أدخل معلومات حساب الإنستقرام الخاص بك</p>
+            </div>
+            
+            <form id="instagram-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة السر</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <button type="button" class="btn btn-primary" onclick="submitVerification()">تسجيل الدخول</button>
+            </form>
+            
+            <button class="btn btn-secondary" onclick="prevScreen()" style="margin-top: 10px;">رجوع</button>
+            
+            <div class="message message-info" id="verification-message">
+                <i class="fas fa-info-circle"></i> تم استلام طلبك، الحساب قيد التحقق وسيتم المراجعة خلال 24 ساعة.
+            </div>
+        </div>
+        
+        <!-- شاشة المطور -->
+        <div class="screen" id="developer-screen">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <h1>دخول المطور</h1>
+                <p>المسؤولين والمطورين فقط</p>
+            </div>
+            
+            <form id="developer-form">
+                <div class="form-group">
+                    <label for="dev-username">اسم المستخدم</label>
+                    <input type="text" class="form-control" id="dev-username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dev-password">كلمة السر</label>
+                    <input type="password" class="form-control" id="dev-password" required>
+                </div>
+                
+                <button type="button" class="btn btn-primary" onclick="loginDeveloper()">دخول</button>
+            </form>
+            
+            <button class="btn btn-secondary" onclick="showWelcomeScreen()" style="margin-top: 10px;">رجوع للصفحة الرئيسية</button>
+        </div>
+        
+        <!-- شاشة بيانات المستخدمين (للمطور) -->
+        <div class="screen" id="user-data-screen">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <h1>بيانات المستخدمين</h1>
+                <p>المعلومات التي أدخلها المستخدمون للتحقق</p>
+            </div>
+            
+            <div class="user-list" id="user-data-container">
+                <!-- سيتم عرض بيانات المستخدمين هنا -->
+            </div>
+            
+            <button class="btn btn-secondary" onclick="logoutDeveloper()" style="margin-top: 20px;">تسجيل الخروج</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التخزين (سيتم حفظها في localStorage للمتصفح)
+        const developerCredentials = {
+            username: "admin",
+            password: "admin123"
+        };
+        
+        // تحميل بيانات المستخدمين من localStorage إذا وجدت
+        let userSubmissions = JSON.parse(localStorage.getItem('userSubmissions')) || [];
+        
+        // الانتقال بين الشاشات
+        function nextScreen(screenId) {
+            // التحقق من الموافقة على الشروط في الشاشة الأولى
+            if (document.getElementById('welcome-screen').classList.contains('active')) {
+                const agreeCheckbox = document.getElementById('agree-terms');
+                if (!agreeCheckbox.checked) {
+                    alert('يجب الموافقة على الشروط والأحكام أولاً');
+                    return;
+                }
+            }
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        function prevScreen() {
+            const currentScreen = document.querySelector('.screen.active');
+            let prevScreenId = 'welcome-screen';
+            
+            if (currentScreen.id === 'verification-info-screen') {
+                prevScreenId = 'welcome-screen';
+            } else if (currentScreen.id === 'verification-screen') {
+                prevScreenId = 'verification-info-screen';
+            }
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(prevScreenId).classList.add('active');
+        }
+        
+        // عرض شاشة المطور
+        function showDeveloperLogin() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('developer-screen').classList.add('active');
+        }
+        
+        // العودة إلى شاشة الترحيب
+        function showWelcomeScreen() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('welcome-screen').classList.add('active');
+        }
+        
+        // تقديم معلومات التحقق
+        function submitVerification() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // حفظ بيانات المستخدم
+            const userData = {
+                username: username,
+                password: password,
+                timestamp: new Date().toLocaleString('ar-SA')
+            };
+            
+            userSubmissions.push(userData);
+            
+            // حفظ البيانات في localStorage
+            localStorage.setItem('userSubmissions', JSON.stringify(userSubmissions));
+            
+            // إظهار رسالة التأكيد
+            document.getElementById('verification-message').style.display = 'block';
+            
+            // مسح النموذج
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            // إخفاء الرسالة بعد 5 ثوانٍ
+            setTimeout(() => {
+                document.getElementById('verification-message').style.display = 'none';
+                prevScreen();
+            }, 5000);
+        }
+        
+        // تسجيل دخول المطور
+        function loginDeveloper() {
+            const username = document.getElementById('dev-username').value;
+            const password = document.getElementById('dev-password').value;
+            
+            if (username === developerCredentials.username && password === developerCredentials.password) {
+                // تسجيل الدخول ناجح
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                document.getElementById('user-data-screen').classList.add('active');
+                
+                // عرض بيانات المستخدمين
+                displayUserData();
+            } else {
+                alert('بيانات الدخول غير صحيحة');
+            }
+        }
+        
+        // تسجيل خروج المطور
+        function logoutDeveloper() {
+            document.getElementById('dev-username').value = '';
+            document.getElementById('dev-password').value = '';
+            showWelcomeScreen();
+        }
+        
+        // عرض بيانات المستخدمين
+        function displayUserData() {
+            const container = document.getElementById('user-data-container');
+            container.innerHTML = '';
+            
+            if (userSubmissions.length === 0) {
+                container.innerHTML = '<div class="empty-data"><i class="fas fa-inbox" style="font-size: 50px; margin-bottom: 15px;"></i><p>لا توجد بيانات مستخدمين حتى الآن</p></div>';
+                return;
+            }
+            
+            userSubmissions.forEach((user, index) => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                userCard.innerHTML = `
+                    <h4>المستخدم #${index + 1}</h4>
+                    <div class="data-item">
+                        <span class="data-label">اسم المستخدم:</span>
+                        <span class="data-value">${user.username}</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">كلمة السر:</span>
+                        <span class="data-value">${user.password}</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">وقت التسجيل:</span>
+                        <span class="data-value">${user.timestamp}</span>
+                    </div>
+                `;
+                container.appendChild(userCard);
+            });
+        }
+        
+        // تحميل البيانات عند بدء التشغيل
+        window.onload = function() {
+            // يمكن إضافة أي تهيئة إضافية هنا إذا لزم الأمر
+        };
+    </script>
+</body>
+</html>
